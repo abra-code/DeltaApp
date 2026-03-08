@@ -1,4 +1,6 @@
 # Delta.app
+![Delta Icon](Icon/Delta-macOS-256x256@1x.png)
+
 Delta.app - macOS applet for generating directory differences report in TSV format (tab separated values)
 
 You can use Delta.app to quickly assess which files changed between two directories (or the same directory at two different points in time) and what is the size difference. It is useful when directories contain binary files, for which comparing content differences is meaningless or difficult.
