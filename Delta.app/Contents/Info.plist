@@ -20,7 +20,7 @@
 		</dict>
 	</array>
 	<key>CFBundleExecutable</key>
-	<string>OMCApplet</string>
+	<string>Delta</string>
 	<key>CFBundleIconFile</key>
 	<string>Delta</string>
 	<key>CFBundleIconName</key>
@@ -51,13 +51,9 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>1.0.1</string>
+	<string>1.1</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>11.0</string>
-	<key>NSAppleEventsUsageDescription</key>
-	<string>Delta.app send AppleEvents to other apps to open the report</string>
-	<key>NSMainNibFile</key>
-	<string>MainMenu</string>
+	<string>14.6</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

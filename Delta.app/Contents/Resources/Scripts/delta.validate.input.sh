@@ -1,46 +1,36 @@
 #!/bin/sh
+# Generate Report was clicked: checks the input, then runs delta.generate.report, which asks where
+# to save the report.
 
-dialog="$OMC_OMC_SUPPORT_PATH/omc_dialog_control"
-#plister="$OMC_OMC_SUPPORT_PATH/plister"
-#filt="$OMC_OMC_SUPPORT_PATH/filt"
-#pasteboard="$OMC_OMC_SUPPORT_PATH/pasteboard"
-#next_command="$OMC_OMC_SUPPORT_PATH/omc_next_command"
+source "$OMC_APP_BUNDLE_PATH/Contents/Resources/Scripts/lib.delta.sh"
 
-orig_dir="$OMC_NIB_DIALOG_CONTROL_1_VALUE"
-new_dir="$OMC_NIB_DIALOG_CONTROL_2_VALUE"
-mode_popup_choice="$OMC_NIB_DIALOG_CONTROL_3_VALUE"
-size_delta="$OMC_NIB_DIALOG_CONTROL_4_VALUE"
-
-# NSPathControl default value is "/" but let's not allow comparing the root dirs and treat it as unspecified  
-if [ "$orig_dir" = "/" ]; then
-	"$OMC_OMC_SUPPORT_PATH/alert" --level stop --title "Incorrect Input" "Please specify the \"original\" folder by dragging a folder from Finder to the first path control in the dialog."
-	"$dialog" "$OMC_NIB_DLG_GUID" 1 omc_select
-	exit 1
-fi
-
-if [ "$new_dir" = "/" ]; then
-	"$OMC_OMC_SUPPORT_PATH/alert" --level stop --title "Incorrect Input" "Please specify the \"modified\" folder by dragging a folder from Finder to the second path control in the dialog."
-	"$dialog" "$OMC_NIB_DLG_GUID" 2 omc_select
-	exit 1
-fi
-
-
-if [ ! -d "$orig_dir" ]; then
-	error_msg="Specified \"original\" folder does not exist: $orig_dir"
-	if [ -e "$orig_dir" ]; then
-		error_msg="Specified \"original\" item is not a folder: $orig_dir"
+check_folder() # <path> <"original" or "modified">
+{
+	# "/" was the empty value of the path controls Delta had before, and is still refused
+	if [ -z "$1" ] || [ "$1" = "/" ]; then
+		show_error "Incorrect Input" "Please specify the \"$2\" folder: drag a folder to its field or choose one."
+		exit 1
 	fi
-	"$OMC_OMC_SUPPORT_PATH/alert" --level stop --title "Incorrect Input" "$error_msg"
-	"$dialog" "$OMC_NIB_DLG_GUID" 1 omc_select
-	exit 1
+	if [ ! -e "$1" ]; then
+		show_error "Incorrect Input" "Specified \"$2\" folder does not exist: $1"
+		exit 1
+	fi
+	if [ ! -d "$1" ]; then
+		show_error "Incorrect Input" "Specified \"$2\" item is not a folder: $1"
+		exit 1
+	fi
+}
+
+check_folder "$(expand_home "$OMC_ACTIONUI_VIEW_1_VALUE")" "original"
+check_folder "$(expand_home "$OMC_ACTIONUI_VIEW_2_VALUE")" "modified"
+
+if [ "$OMC_ACTIONUI_VIEW_3_VALUE" = "delta" ]; then
+	case "$OMC_ACTIONUI_VIEW_4_VALUE" in
+		*[!0-9]*)
+			show_error "Incorrect Input" "The size delta must be a whole number of bytes: $OMC_ACTIONUI_VIEW_4_VALUE"
+			exit 1
+			;;
+	esac
 fi
 
-if [ ! -d "$new_dir" ]; then
-	error_msg="Specified \"modified\" folder does not exist: $new_dir"
-	if [ -e "$new_dir" ]; then
-		error_msg="Specified \"modified\" item is not a folder: $new_dir"
-	fi
-	"$OMC_OMC_SUPPORT_PATH/alert" --level stop --title "Incorrect Input" "$error_msg"
-	"$dialog" "$OMC_NIB_DLG_GUID" 2 omc_select
-	exit 1
-fi
+"$next_command" "$OMC_CURRENT_COMMAND_GUID" "delta.generate.report"

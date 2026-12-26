@@ -1,0 +1,102 @@
+{
+  "VERSION": 2,
+  "COMMAND_LIST": [
+    {
+      "NAME": "Delta",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_shell_script",
+      "COMMAND": [],
+      "NEXT_COMMAND_ID": "delta.new",
+      "REQUIRED_OMC_VERSION": "6.0",
+      "REQUIRED_MAC_OS_MIN_VERSION": "14.6"
+    },
+    {
+      "NAME": "Delta",
+      "COMMAND_ID": "delta.new",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_shell_script",
+      "COMMAND": [],
+      "ACTIONUI_WINDOW": {
+        "JSON_NAME": "Delta",
+        "INIT_SUBCOMMAND_ID": "delta.init",
+        "IS_BLOCKING": false
+      }
+    },
+    {
+      "NAME": "Delta",
+      "COMMAND_ID": "delta.init",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_script_file"
+    },
+    {
+      "NAME": "Delta",
+      "COMMAND_ID": "delta.choose.original",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_script_file",
+      "COMMAND": [
+        "#using $OMC_DLG_CHOOSE_FOLDER_PATH"
+      ],
+      "CHOOSE_FOLDER_DIALOG": {
+        "MESSAGE": "Choose the original folder",
+        "BUTTON_PROMPT": "Choose"
+      }
+    },
+    {
+      "NAME": "Delta",
+      "COMMAND_ID": "delta.choose.modified",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_script_file",
+      "COMMAND": [
+        "#using $OMC_DLG_CHOOSE_FOLDER_PATH"
+      ],
+      "CHOOSE_FOLDER_DIALOG": {
+        "MESSAGE": "Choose the modified folder",
+        "BUTTON_PROMPT": "Choose"
+      }
+    },
+    {
+      "NAME": "Delta",
+      "COMMAND_ID": "delta.folder.dropped",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_script_file"
+    },
+    {
+      "NAME": "Delta",
+      "COMMAND_ID": "delta.mode.choice.change",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_script_file"
+    },
+    {
+      "NAME": "Delta",
+      "COMMAND_ID": "delta.app.pick",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_script_file"
+    },
+    {
+      "NAME": "Delta",
+      "COMMAND_ID": "delta.validate.input",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_script_file"
+    },
+    {
+      "NAME": "Delta",
+      "COMMAND_ID": "delta.generate.report",
+      "ACTIVATION_MODE": "act_always",
+      "EXECUTION_MODE": "exe_script_file",
+      "COMMAND": [
+        "#using $OMC_DLG_SAVE_AS_PATH"
+      ],
+      "SAVE_AS_DIALOG": {
+        "DEFAULT_FILE_NAME": [
+          "delta-report.tsv"
+        ],
+        "MESSAGE": "Generated TSV file location",
+        "USE_PATH_CACHING": false
+      },
+      "PROGRESS": {
+        "TITLE": "Comparing Folders...",
+        "DELAY": 3
+      }
+    }
+  ]
+}

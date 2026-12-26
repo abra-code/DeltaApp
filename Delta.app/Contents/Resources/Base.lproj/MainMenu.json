@@ -1,0 +1,6 @@
+[
+  {
+    "type": "CommandGroup",
+    "properties": { "placement": "replacing", "placementTarget": "open" }
+  }
+]

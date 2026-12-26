@@ -1,0 +1,153 @@
+{
+  "type": "VStack",
+  "properties": {
+    "alignment": "leading",
+    "spacing": 14,
+    "padding": 20,
+    "frame": { "minWidth": 480, "idealWidth": 580, "maxWidth": "infinity", "minHeight": 280, "idealHeight": 280, "maxHeight": "infinity", "alignment": "topLeading" },
+    "frame:linux": { "minWidth": 560, "idealWidth": 640, "maxWidth": "infinity", "minHeight": 330, "idealHeight": 330, "maxHeight": "infinity", "alignment": "topLeading" }
+  },
+  "children": [
+    {
+      "type": "VStack",
+      "properties": { "alignment": "leading", "spacing": 5 },
+      "children": [
+        { "type": "Text", "properties": { "text": "Original folder:" } },
+        {
+          "type": "HStack",
+          "properties": { "spacing": 8 },
+          "children": [
+            {
+              "type": "TextField",
+              "id": 1,
+              "properties": {
+                "prompt": "drag a folder here",
+                "onDropTypes": ["public.folder", "public.file-url"],
+                "onDropActionID": "delta.folder.dropped",
+                "frame": { "maxWidth": "infinity" }
+              }
+            },
+            { "type": "Button", "id": 11, "properties": { "title": "Choose...", "help": "Choose the original folder", "actionID": "delta.choose.original" } }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VStack",
+      "properties": { "alignment": "leading", "spacing": 5 },
+      "children": [
+        { "type": "Text", "properties": { "text": "Modified folder:" } },
+        {
+          "type": "HStack",
+          "properties": { "spacing": 8 },
+          "children": [
+            {
+              "type": "TextField",
+              "id": 2,
+              "properties": {
+                "prompt": "drag a folder here",
+                "onDropTypes": ["public.folder", "public.file-url"],
+                "onDropActionID": "delta.folder.dropped",
+                "frame": { "maxWidth": "infinity" }
+              }
+            },
+            { "type": "Button", "id": 12, "properties": { "title": "Choose...", "help": "Choose the modified folder", "actionID": "delta.choose.modified" } }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HStack",
+      "properties": { "spacing": 8 },
+      "children": [
+        { "type": "Text", "properties": { "text": "Report:", "frame": { "width": 60, "alignment": "leading" } } },
+        {
+          "type": "Picker",
+          "id": 3,
+          "properties": {
+            "pickerStyle": "menu",
+            "labelsHidden": true,
+            "frame": { "width": 190, "alignment": "leading" },
+            "frame:linux": { "width": 210, "alignment": "leading" },
+            "actionID": "delta.mode.choice.change",
+            "options": [
+              { "title": "All files", "tag": "all" },
+              { "title": "Only different", "tag": "different" },
+              { "title": "Only missing", "tag": "missing" },
+              { "title": "Only size delta above", "tag": "delta" }
+            ]
+          }
+        },
+        {
+          "type": "TextField",
+          "id": 4,
+          "properties": {
+            "prompt": "size in bytes",
+            "help": "Used when the report has only files with a size delta above this number",
+            "disabled": true,
+            "frame": { "width": 100 },
+            "frame:linux": { "width": 130 }
+          }
+        },
+        { "type": "Text", "properties": { "text": "bytes" } }
+      ]
+    },
+    {
+      "type": "HStack",
+      "properties": { "spacing": 8 },
+      "children": [
+        { "type": "Text", "properties": { "text": "Open in:", "frame": { "width": 60, "alignment": "leading" } } },
+        {
+          "type": "TextField",
+          "id": 5,
+          "properties": {
+            "prompt": "application name",
+            "help": "Type an application's name, or pick one from the menu",
+            "help:linux": "Type an application's command, or pick one from the menu",
+            "frame": { "width": 160 },
+            "frame:linux": { "width": 178 }
+          }
+        },
+        {
+          "type": "Menu",
+          "id": 1005,
+          "properties": {
+            "buttonStyle": "plain",
+            "cornerRadius": 5,
+            "background": "#00000010",
+            "help": "Where to open the report",
+            "frame": { "width": 24, "height": 21 },
+            "frame:linux": { "width": 24, "height": 30 }
+          },
+          "label": { "type:apple": "Image", "properties": { "systemName": "chevron.up.chevron.down" } },
+          "children": [
+            { "type": "Button", "id": 51, "properties": { "title": "None", "actionID": "delta.app.pick" } },
+            { "type": "Button", "id": 52, "properties": { "title": "Default App", "actionID": "delta.app.pick" } },
+            { "type:apple": "Button", "id": 53, "properties": { "title": "Finder", "actionID": "delta.app.pick" } },
+            { "type:apple": "Button", "id": 54, "properties": { "title": "Microsoft Excel", "actionID": "delta.app.pick" } },
+            { "type:apple": "Button", "id": 55, "properties": { "title": "Numbers", "actionID": "delta.app.pick" } },
+            { "type:linux": "Button", "id": 56, "properties": { "title": "File Manager", "actionID": "delta.app.pick" } },
+            { "type:linux": "Button", "id": 57, "properties": { "title": "LibreOffice Calc", "actionID": "delta.app.pick" } }
+          ]
+        }
+      ]
+    },
+    { "type": "Spacer" },
+    {
+      "type": "HStack",
+      "children": [
+        { "type": "Spacer" },
+        {
+          "type": "Button",
+          "id": 10,
+          "properties": {
+            "title": "Generate Report",
+            "buttonStyle": "borderedProminent",
+            "keyboardShortcut": { "key": "return", "modifiers": [] },
+            "actionID": "delta.validate.input"
+          }
+        }
+      ]
+    }
+  ]
+}

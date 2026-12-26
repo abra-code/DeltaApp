@@ -1,11 +1,5 @@
 #!/bin/sh
 
-dialog="$OMC_OMC_SUPPORT_PATH/omc_dialog_control"
-mode_popup_choice="$OMC_NIB_DIALOG_CONTROL_3_VALUE"
+source "$OMC_APP_BUNDLE_PATH/Contents/Resources/Scripts/lib.delta.sh"
 
-if [ "$mode_popup_choice" == "delta" ]; then
-	"$dialog" "$OMC_NIB_DLG_GUID" 4 omc_enable
-	"$dialog" "$OMC_NIB_DLG_GUID" 4 omc_select
-else
-	"$dialog" "$OMC_NIB_DLG_GUID" 4 omc_disable
-fi
+update_size_field "$OMC_ACTIONUI_VIEW_3_VALUE"
