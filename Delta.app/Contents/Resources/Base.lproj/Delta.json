@@ -4,8 +4,8 @@
     "alignment": "leading",
     "spacing": 14,
     "padding": 20,
-    "frame": { "minWidth": 480, "idealWidth": 580, "maxWidth": "infinity", "minHeight": 280, "idealHeight": 280, "maxHeight": "infinity", "alignment": "topLeading" },
-    "frame:linux": { "minWidth": 560, "idealWidth": 640, "maxWidth": "infinity", "minHeight": 330, "idealHeight": 330, "maxHeight": "infinity", "alignment": "topLeading" }
+    "frame": { "minWidth": 480, "idealWidth": 580, "maxWidth": "infinity", "minHeight": 280, "idealHeight": 280, "maxHeight": 280, "alignment": "topLeading" },
+    "frame:linux": { "minWidth": 560, "idealWidth": 640, "maxWidth": "infinity", "minHeight": 330, "idealHeight": 330, "maxHeight": 330, "alignment": "topLeading" }
   },
   "children": [
     {

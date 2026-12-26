@@ -7,7 +7,7 @@
       "EXECUTION_MODE": "exe_shell_script",
       "COMMAND": [],
       "NEXT_COMMAND_ID": "delta.new",
-      "REQUIRED_OMC_VERSION": "6.0",
+      "REQUIRED_OMC_VERSION": "6.1",
       "REQUIRED_MAC_OS_MIN_VERSION": "14.6"
     },
     {
