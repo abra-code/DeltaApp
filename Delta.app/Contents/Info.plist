@@ -52,6 +52,22 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1.1</string>
+	<key>CommandAppletLinuxDependencies</key>
+	<array>
+		<dict>
+			<key>packages</key>
+			<dict>
+				<key>debian</key>
+				<string>diffutils</string>
+				<key>fedora</key>
+				<string>diffutils</string>
+			</dict>
+			<key>program</key>
+			<string>/usr/bin/cmp</string>
+			<key>reason</key>
+			<string>Compares the content of files of the same size</string>
+		</dict>
+	</array>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.6</string>
 	<key>NSPrincipalClass</key>
